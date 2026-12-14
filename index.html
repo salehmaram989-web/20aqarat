@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>20 Real Estate</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: واثق، ودود، عملي — مكتب عقاري محلي يرد عليك بسرعة
+   IDEA: لوحة مفاتيح الشقق المعلّقة عند مكتب إدارة الأملاك، كل زر مفتاح
+   PICTURE: مشهد عمارة سكنية بنوافذ مضاءة ومفتاح كبير يحمل الرقم 20
+   COLOUR and TYPE: رمل دافئ + فحمي عميق + فيروزي حاد للأزرار، خط Tajawal
+   LAYOUT: عمود واحد بعرض الجوال مثل صفحة الروابط، أقسام مرتبة تحت بعض */
+:root{color-scheme:light;
+--bg:#f5efe3;--card:#fffbf3;--ink:#2a2620;
+--mute:#6f675a;--line:rgb(168 132 63/.28);--ac:#b08d4a;--ac2:#9a7735;
+--deep:#2a2620;--wa:linear-gradient(135deg,#e2c48a,#b8924f);--gold:#c9a86a}
+:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.75 "Tajawal",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:560px;margin:0 auto;padding:28px 18px 110px}
+header{text-align:center}
+.logo{width:min(300px,78vw);height:auto;margin:0 auto 10px;display:block}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+h1{font-size:clamp(32px,8vw,44px);line-height:1.05;margin:0;font-weight:500;letter-spacing:.01em;direction:ltr}
+h1 span{color:var(--ac2)}
+.sub{margin:8px auto 0;color:var(--mute);font-size:17px;max-width:30em;text-wrap:balance}
+.hero{margin:22px 0 18px;border-radius:22px;overflow:hidden;background:var(--deep)}
+.hero svg{display:block;width:100%;height:auto}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.big{display:flex;flex-direction:column;align-items:center;gap:6px;padding:18px 10px;border-radius:18px;text-decoration:none;text-align:center;font-weight:800;font-size:20px;min-height:44px;transition:transform .15s}
+.big small{font-weight:500;font-size:14px;opacity:.85}
+.big svg{width:40px;height:40px}
+.big.req{background:var(--ac);color:#fff}
+.big.off{background:var(--deep);color:#f2ece0;border:1px solid var(--line)}
+.big:hover{transform:translateY(-2px)}
+.wa{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:12px;padding:15px;border-radius:16px;background:var(--wa);color:#0a0a0a;text-decoration:none;font-weight:500;font-size:18px;border-radius:999px}
+.wa svg{width:26px;height:26px}
+.num{display:block;text-align:center;margin-top:6px;color:var(--mute);font-size:15px;direction:ltr}
+h2{font-size:21px;margin:38px 0 4px;font-weight:500;color:var(--ac2)}
+.lead{margin:0 0 12px;color:var(--mute)}
+.list{display:grid;gap:10px}
+.link{display:flex;align-items:center;gap:14px;padding:14px 16px;background:var(--card);border:1px solid var(--line);border-radius:22px;text-decoration:none;min-height:56px;transition:border-color .25s}
+.link:hover{border-color:var(--ac)}
+.link .ic{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:rgb(176 141 74/.1);border:1px solid rgb(176 141 74/.35);color:var(--ac2)}
+.link .ic svg{width:24px;height:24px}
+.link b{display:block;font-size:17px;font-weight:500}
+.link span{color:var(--mute);font-size:14px;line-height:1.4}
+.link .go{margin-inline-start:auto;flex:none;color:var(--ac)}
+.main .link{padding:18px 16px}
+.main .link b{font-size:19px}
+.feat{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 0;padding:0;list-style:none}
+.feat li{background:var(--card);border:1px solid var(--line);color:var(--mute);border-radius:999px;padding:6px 12px;font-size:14px}
+form{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:20px;display:grid;gap:14px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;background:var(--bg);border-radius:999px;padding:4px;border:1px solid var(--line)}
+.tabs button{font:inherit;font-weight:500;border:0;border-radius:999px;padding:10px;min-height:44px;background:none;color:var(--ink);cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--wa);color:#0a0a0a}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+label{display:grid;gap:4px;font-size:14px;color:var(--mute)}
+select,input{font:inherit;font-size:16px;padding:10px 12px;min-height:44px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+input::placeholder{color:#a39a8a}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+form .wa{margin:0}
+.bottom{margin-top:34px}
+.pol{margin:0 auto 18px;text-align:start;background:var(--card);border:1px solid var(--line);border-radius:22px;color:var(--ink)}
+.pol summary{cursor:pointer;padding:14px 18px;min-height:44px;color:var(--ac2);font-weight:500;text-align:center;list-style:none}
+.pol summary::-webkit-details-marker{display:none}
+.pol-b{padding:0 20px 18px;font-size:15px}
+.pol-b h3{font-size:16px;font-weight:700;margin:16px 0 4px;color:var(--ac2)}
+.pol-b p,.pol-b ul{margin:0 0 6px}.pol-b ul{padding-inline-start:20px}
+.pol .upd{color:var(--mute);font-size:13px}
+footer{margin-top:40px;text-align:center;color:var(--mute);font-size:14px}
+footer b{color:var(--ink);direction:ltr;display:inline-block}
+.float{position:fixed;inset-inline-start:16px;bottom:16px;width:58px;height:58px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 8px 24px rgb(120 90 30/.25);z-index:5}
+.float svg{width:30px;height:30px;color:#0a0a0a}
+.win{animation:glow 3.5s ease-in-out infinite alternate}
+@keyframes glow{from{opacity:.55}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.win{animation:none}.big{transition:none}}
+@media(max-width:380px){.row{grid-template-columns:1fr}.big{font-size:18px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3Z"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5M8.5 11h5M11 8.5v5"/></g></symbol>
+<symbol id="i-offer" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M3 11 12 4l9 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M12 11v6M9 14h6"/></g></symbol>
+<symbol id="i-cal" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></g></symbol>
+<symbol id="i-year" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M8 14h8M8 17h5"/></g></symbol>
+<symbol id="i-build" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M4 21V5l8-2v18M12 8l8 2.5V21M3 21h18"/><path d="M7 8h2M7 12h2M7 16h2M15 13h2M15 17h2"/></g></symbol>
+<symbol id="i-doc" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 15.5h6M9 19h3"/></g></symbol>
+<symbol id="i-tag" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/></g></symbol>
+<symbol id="i-key" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="8" cy="15" r="4.5"/><path d="m11.5 11.5 8-8M16 7l2.5 2.5M18.5 4.5l2 2"/></g></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" d="m14 6-6 6 6 6"/></symbol>
+</svg>
+
+<div class="wrap">
+<header>
+  <img class="logo" src="logo-twenty.png" alt="twenty real estate - عشرون للخدمات العقارية" width="900" height="710">
+  <h1 class="vh">20 Real Estate</h1>
+  <p class="sub">في مؤسسة عشرون للخدمات العقارية نسعى إلى بناء تجربة عقارية احترافية تجمع بين فهم احتياجات العملاء، ومعرفة السوق، والتسويق الفعّال، وسهولة الإجراءات، لنكون حلقة وصل موثوقة بين الملاك والمستثمرين والباحثين عن العقار المناسب</p>
+</header>
+
+<h2 id="quick" style="margin-top:24px">طلب أو عرض سريع</h2>
+<p class="lead">عبّئ التفاصيل وتنفتح رسالة واتساب جاهزة.</p>
+<form id="f">
+  <div class="tabs" role="group" aria-label="نوع الرسالة">
+    <button type="button" id="t-req" aria-pressed="true">طلب عقار</button>
+    <button type="button" id="t-off" aria-pressed="false">عرض عقار</button>
+  </div>
+  <div class="row">
+    <label>نوع العقار<select id="kind"><option>شقة</option><option>فيلا</option><option>دور</option><option>استوديو</option><option>محل تجاري</option><option>عمارة</option><option>أرض</option></select></label>
+    <label>الغرض<select id="deal"><option>إيجار شهري</option><option>إيجار سنوي</option><option>إدارة أملاك</option><option>بيع</option></select></label>
+  </div>
+  <div class="row">
+    <label>المدينة / الحي<input id="area" placeholder="مثال: الرياض، النرجس"></label>
+    <label id="budL">الميزانية<input id="bud" inputmode="numeric" placeholder="ريال"></label>
+  </div>
+  <label>ملاحظات<input id="note" placeholder="عدد الغرف، مؤثث، موعد الدخول..."></label>
+  <a class="wa" id="send" href="#" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>إرسال عبر واتساب</a>
+</form>
+
+
+
+
+
+
+<h2>التأجير</h2>
+<p class="lead">خدمتنا الأساسية: شقق وفلل ومحلات بعقود شهرية أو سنوية.</p>
+<div class="list main">
+  <a class="link" data-msg="السلام عليكم، أبحث عن عقار إيجار شهري." href="#"><span class="ic"><svg><use href="#i-cal"/></svg></span><div><b>إيجار شهري</b><span>سكن مرن لفترات قصيرة، مؤثث أو غير مؤثث</span></div><svg class="go" width="20" height="20"><use href="#i-arrow"/></svg></a>
+  <a class="link" data-msg="السلام عليكم، أبحث عن عقار إيجار سنوي." href="#"><span class="ic"><svg><use href="#i-year"/></svg></span><div><b>إيجار سنوي</b><span>عقود سنوية للأفراد والعائلات والشركات</span></div><svg class="go" width="20" height="20"><use href="#i-arrow"/></svg></a>
+</div>
+
+<h2>إدارة الأملاك</h2>
+<p class="lead">نتولى عقارك من التسويق إلى التحصيل، وأنت مرتاح.</p>
+<div class="list">
+  <a class="link" data-msg="السلام عليكم، أبغى أسلمكم إدارة عقاري." href="#"><span class="ic"><svg><use href="#i-build"/></svg></span><div><b>سلّمنا إدارة عقارك</b><span>عمارة، شقق، فلل أو محلات</span></div><svg class="go" width="20" height="20"><use href="#i-arrow"/></svg></a>
+</div>
+<ul class="feat" style="margin-top:10px">
+  <li>تسويق الوحدات</li><li>اختيار المستأجرين</li><li>تحصيل الإيجارات</li><li>متابعة الصيانة</li><li>تقارير دورية للمالك</li>
+</ul>
+
+<h2>عقود الإيجار</h2>
+<p class="lead">نجهّز عقد الإيجار ونبرمه بين المؤجر والمستأجر بشكل نظامي.</p>
+<div class="list">
+  <a class="link" data-msg="السلام عليكم، أبغى خدمة إبرام عقد إيجار." href="#"><span class="ic"><svg><use href="#i-doc"/></svg></span><div><b>إبرام عقد إيجار</b><span>سكني أو تجاري، للمؤجر والمستأجر</span></div><svg class="go" width="20" height="20"><use href="#i-arrow"/></svg></a>
+</div>
+
+<h2>البيع</h2>
+<p class="lead">عدد محدود من العقارات المعروضة للبيع.</p>
+<div class="list">
+  <a class="link" data-msg="السلام عليكم، أبغى أشوف العقارات المعروضة للبيع." href="#"><span class="ic"><svg><use href="#i-tag"/></svg></span><div><b>عقارات للبيع</b><span>اسألنا عن المتوفر حاليًا</span></div><svg class="go" width="20" height="20"><use href="#i-arrow"/></svg></a>
+  <a class="link" data-msg="السلام عليكم، عندي عقار أبغى أبيعه." href="#"><span class="ic"><svg><use href="#i-offer"/></svg></span><div><b>بع عقارك معنا</b><span>نسوّق عقارك للمشترين الجادين</span></div><svg class="go" width="20" height="20"><use href="#i-arrow"/></svg></a>
+</div>
+
+
+
+<footer>
+<details class="pol" id="privacy">
+  <summary>سياسة الخصوصية</summary>
+  <div class="pol-b">
+  <p class="upd">آخر تحديث: 7 ديسمبر 2026</p>
+  <p>نحترم في <b>20 Real Estate</b> خصوصيتك ونلتزم بحماية بياناتك الشخصية وفق نظام حماية البيانات الشخصية في المملكة العربية السعودية. توضّح هذه السياسة ما نجمعه وكيف نستخدمه.</p>
+  <h3>البيانات التي نجمعها</h3>
+  <p>الموقع نفسه لا يحفظ أي بيانات ولا يطلب تسجيل حساب. عند استخدام نموذج الطلب أو العرض، تُجهَّز رسالة على جهازك وتُرسل إلينا عبر واتساب فقط عندما تضغط إرسال. وقد تشمل: الاسم ورقم الجوال الظاهرين في واتساب، نوع العقار، المدينة أو الحي، الميزانية أو السعر، وأي ملاحظات تكتبها.</p>
+  <h3>كيف نستخدم بياناتك</h3>
+  <ul>
+    <li>الرد على طلبك أو عرضك والتواصل معك بخصوصه.</li>
+    <li>البحث عن عقار مناسب لك أو تسويق عقارك.</li>
+    <li>تجهيز وإبرام عقود الإيجار وإدارة الأملاك عند طلبك ذلك.</li>
+  </ul>
+  <p>لا نبيع بياناتك ولا نؤجرها ولا نستخدمها لأغراض دعائية لجهات أخرى.</p>
+  <h3>مشاركة البيانات</h3>
+  <p>لا نشارك بياناتك إلا بالقدر اللازم لتقديم الخدمة، مثل الطرف الآخر في العقد (المالك أو المستأجر)، أو الجهات الرسمية عند توثيق العقود، أو عندما يطلب النظام ذلك.</p>
+  <h3>خدمات الطرف الثالث</h3>
+  <p>التواصل يتم عبر تطبيق واتساب ويخضع لسياسة خصوصيته. ويستخدم الموقع خطوطًا من Google Fonts، وقد تسجّل هذه الخدمات بيانات تقنية عامة مثل عنوان IP.</p>
+  <h3>حفظ البيانات وحمايتها</h3>
+  <p>نحتفظ بالمحادثات والبيانات المدة اللازمة لتقديم الخدمة أو التي يتطلبها النظام، ونتخذ إجراءات معقولة لحمايتها من الوصول غير المصرح به.</p>
+  <h3>حقوقك</h3>
+  <p>يحق لك طلب الاطلاع على بياناتك أو تصحيحها أو حذفها، أو سحب موافقتك على استخدامها، بمراسلتنا على واتساب.</p>
+  <h3>التعديلات</h3>
+  <p>قد نحدّث هذه السياسة من وقت لآخر، وسيظهر تاريخ آخر تحديث أعلاها.</p>
+  <h3>التواصل</h3>
+  <p>لأي استفسار عن الخصوصية: واتساب <b>0565035836</b></p>
+  </div>
+</details>
+  <p>للتواصل واتساب فقط: <b>0565035836</b></p>
+  <p>© <span id="yr"></span> 20 Real Estate</p>
+</footer>
+</div>
+
+<a class="float" data-msg="السلام عليكم، عندي استفسار." href="#" aria-label="واتساب"><svg><use href="#i-wa"/></svg></a>
+
+<script>
+{
+const WA='https://wa.me/966565035836?text=';
+const link=m=>WA+encodeURIComponent(m);
+for(const a of document.querySelectorAll('[data-msg]')){a.href=link(a.dataset.msg);a.target='_blank';a.rel='noopener'}
+const pv=document.getElementById('privacy');const og=()=>{if(location.hash==='#privacy'){pv.open=true;pv.scrollIntoView()}};addEventListener('hashchange',og);og();
+document.getElementById('yr').textContent=new Date().getFullYear();
+let mode='req';
+const $=id=>document.getElementById(id);
+const tReq=$('t-req'),tOff=$('t-off'),send=$('send');
+const build=()=>{
+  const k=$('kind').value,d=$('deal').value,ar=$('area').value.trim(),b=$('bud').value.trim(),n=$('note').value.trim();
+  const lines=[mode==='req'?'السلام عليكم، عندي طلب عقار:':'السلام عليكم، عندي عرض عقار:',
+    'نوع العقار: '+k,'الغرض: '+d];
+  if(ar)lines.push('الموقع: '+ar);
+  if(b)lines.push((mode==='req'?'الميزانية: ':'السعر المطلوب: ')+b+' ريال');
+  if(n)lines.push('ملاحظات: '+n);
+  send.href=link(lines.join('\n'));
+};
+const setMode=m=>{mode=m;tReq.setAttribute('aria-pressed',m==='req');tOff.setAttribute('aria-pressed',m==='off');
+  $('budL').firstChild.textContent=m==='req'?'الميزانية':'السعر المطلوب';build()};
+tReq.addEventListener('click',()=>setMode('req'));
+tOff.addEventListener('click',()=>setMode('off'));
+$('f').addEventListener('input',build);
+$('f').addEventListener('submit',e=>e.preventDefault());
+build();
+}
+</script>
+</body>
+</html>
