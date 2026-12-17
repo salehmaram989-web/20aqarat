@@ -71,6 +71,18 @@ form .wa{margin:0}
 .pol-b h3{font-size:16px;font-weight:700;margin:16px 0 4px;color:var(--ac2)}
 .pol-b p,.pol-b ul{margin:0 0 6px}.pol-b ul{padding-inline-start:20px}
 .pol .upd{color:var(--mute);font-size:13px}
+.pay{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px 18px;display:grid;gap:10px}
+.pay h3{margin:0;font-size:17px;font-weight:500;display:flex;align-items:center;gap:10px}
+.pay h3 .ic{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:rgb(176 141 74/.1);border:1px solid rgb(176 141 74/.35);color:var(--ac2)}
+.pay h3 svg{width:20px;height:20px}
+.kv{display:flex;align-items:center;gap:10px;justify-content:space-between;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:8px 12px}
+.kv span{color:var(--mute);font-size:13px;display:block}
+.kv b{font-weight:500;font-size:15px;overflow-wrap:anywhere}
+.kv b.ltr{direction:ltr;display:block;text-align:end;letter-spacing:.03em}
+.cp{flex:none;font:inherit;font-size:14px;min-height:40px;padding:6px 14px;border-radius:999px;border:1px solid var(--ac);background:none;color:var(--ac2);cursor:pointer}
+.badges{display:flex;gap:8px;flex-wrap:wrap}.badges span{border:1px solid var(--line);border-radius:8px;padding:2px 10px;font-size:13px;color:var(--mute)}
+.pay .wa{margin:0}
+.note{font-size:14px;color:var(--mute);margin:0}
 footer{margin-top:40px;text-align:center;color:var(--mute);font-size:14px}
 footer b{color:var(--ink);direction:ltr;display:inline-block}
 .float{position:fixed;inset-inline-start:16px;bottom:16px;width:58px;height:58px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 8px 24px rgb(120 90 30/.25);z-index:5}
@@ -93,6 +105,8 @@ footer b{color:var(--ink);direction:ltr;display:inline-block}
 <symbol id="i-tag" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/></g></symbol>
 <symbol id="i-key" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="8" cy="15" r="4.5"/><path d="m11.5 11.5 8-8M16 7l2.5 2.5M18.5 4.5l2 2"/></g></symbol>
 <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" d="m14 6-6 6 6 6"/></symbol>
+<symbol id="i-bank" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M3 9.5 12 4l9 5.5zM5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20.5h18"/></g></symbol>
+<symbol id="i-card" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 9.5h19M6 15h4"/></g></symbol>
 </svg>
 
 <div class="wrap">
@@ -156,6 +170,23 @@ footer b{color:var(--ink);direction:ltr;display:inline-block}
 </div>
 
 
+<h2 id="pay">طرق الدفع</h2>
+<p class="lead">لدفع رسوم الخدمات أو الإيجار أو العربون بعد الاتفاق معنا.</p>
+<div class="list">
+  <div class="pay" id="pay-card" hidden>
+    <h3><span class="ic"><svg><use href="#i-card"/></svg></span>الدفع بالبطاقة</h3>
+    <div class="badges"><span>مدى</span><span>Apple Pay</span><span>Visa</span><span>Mastercard</span></div>
+    <a class="wa" id="pay-link" href="#" target="_blank" rel="noopener"><svg width="22" height="22"><use href="#i-card"/></svg>ادفع الآن</a>
+  </div>
+  <div class="pay" id="pay-bank" hidden>
+    <h3><span class="ic"><svg><use href="#i-bank"/></svg></span>التحويل البنكي</h3>
+    <div class="kv"><div><span>اسم البنك</span><b id="b-bank"></b></div></div>
+    <div class="kv"><div><span>اسم الحساب</span><b id="b-name"></b></div></div>
+    <div class="kv"><div><span>رقم الآيبان</span><b class="ltr" id="b-iban"></b></div><button type="button" class="cp" data-copy="b-iban">نسخ</button></div>
+    <p class="note">بعد التحويل أرسل صورة الإيصال على واتساب ليتم تأكيد الدفع.</p>
+  </div>
+  <a class="link" data-msg="السلام عليكم، قمت بالدفع وهذا الإيصال:" href="#"><span class="ic"><svg><use href="#i-wa"/></svg></span><div><b>أرسل إيصال الدفع</b><span>أو اطلب رابط دفع بالمبلغ المتفق عليه</span></div><svg class="go" width="20" height="20"><use href="#i-arrow"/></svg></a>
+</div>
 
 <footer>
 <details class="pol" id="privacy">
@@ -194,6 +225,15 @@ footer b{color:var(--ink);direction:ltr;display:inline-block}
 <a class="float" data-msg="السلام عليكم، عندي استفسار." href="#" aria-label="واتساب"><svg><use href="#i-wa"/></svg></a>
 
 <script>
+{
+// إعدادات الدفع: اترك القيمة فارغة لإخفاء الطريقة
+const PAY={link:'',bank:'',name:'',iban:''};
+const g=id=>document.getElementById(id);
+if(PAY.link){g('pay-link').href=PAY.link;g('pay-card').hidden=false}
+if(PAY.iban){g('b-bank').textContent=PAY.bank;g('b-name').textContent=PAY.name;g('b-iban').textContent=PAY.iban;g('pay-bank').hidden=false}
+for(const b of document.querySelectorAll('[data-copy]'))b.addEventListener('click',async()=>{
+  try{await navigator.clipboard.writeText(g(b.dataset.copy).textContent.replace(/\s/g,''));b.textContent='تم النسخ ✓';setTimeout(()=>b.textContent='نسخ',2000)}catch{}});
+}
 {
 const WA='https://wa.me/966565035836?text=';
 const link=m=>WA+encodeURIComponent(m);
