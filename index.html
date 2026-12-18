@@ -228,7 +228,7 @@ footer b{color:var(--ink);direction:ltr;display:inline-block}
 <script>
 {
 // إعدادات الدفع: اترك القيمة فارغة لإخفاء الطريقة
-const PAY={link:'',bank:'',name:'',iban:''};
+const PAY={link:'',bank:'مصرف الإنماء',name:'مؤسسة عشرون للخدمات العقارية',iban:'SA41 0500 0068 2055 8116 5000'};
 const g=id=>document.getElementById(id);
 if(PAY.link){g('pay-link').href=PAY.link;g('pay-card').hidden=false}
 if(PAY.iban){g('b-bank').textContent=PAY.bank;g('b-name').textContent=PAY.name;g('b-iban').textContent=PAY.iban;g('pay-bank').hidden=false}
